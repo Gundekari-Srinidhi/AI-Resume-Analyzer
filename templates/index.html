@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Analyzer</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>AI Resume Analyzer</h1>
+
+        <p>
+            Upload your resume in PDF or DOCX format and get an AI-powered analysis.
+        </p>
+
+        <form id="uploadForm" action="/upload" method="POST" enctype="multipart/form-data">
+            <input
+                type="file"
+                name="resume"
+                accept=".pdf,.doc,.docx"
+                required
+            >
+
+            <br><br>
+    
+
+            <div class="input-group">
+
+                <label for="job_description">
+                    Job Description
+                </label>
+
+                <textarea
+                    id="job_description"
+                    name="job_description"
+                    placeholder="Paste the complete Job Description here..."
+                    required>
+                </textarea>
+
+            </div>
+
+            <button type="submit">
+                Analyze Resume
+            </button>
+
+        </form>
+        <div class="section">
+
+            <h2>🤖 AI Resume Analysis</h2>
+
+            <div class="preview">
+
+                <pre>{{ ai_feedback }}</pre>
+
+            </div>
+
+        </div>
+
+    </div>
+        <div id="loading">
+
+        <div class="loader"></div>
+
+        <h2>Analyzing Resume...</h2>
+
+        <p>Please wait. AI is reviewing your resume.</p>
+
+    </div>
+
+    <script>
+
+    document.getElementById("uploadForm").addEventListener("submit", function(){
+
+        document.getElementById("loading").style.display = "flex";
+
+    });
+    </script>
+
+</body>
+</html>
+

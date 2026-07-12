@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Profile</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/profile.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="profile-card">
+
+        <div class="avatar">
+
+            👤
+
+        </div>
+
+        <h1>{{ user.name }}</h1>
+
+        <p class="email">{{ user.email }}</p>
+        
+
+        <div class="stats">
+
+            <div class="box">
+                <h2>{{ stats.total }}</h2>
+                <p>Total Analyses</p>
+            </div>
+
+            <div class="box">
+                <h2>{{ stats.best_score or 0 }}%</h2>
+                <p>Best Resume</p>
+            </div>
+
+            <div class="box">
+                <h2>{{ stats.best_ats or 0 }}%</h2>
+                <p>Best ATS</p>
+            </div>
+
+            <div class="box">
+                <h2>{{ stats.avg_score or 0 }}%</h2>
+                <p>Average</p>
+            </div>
+
+        </div>
+
+        <a href="/dashboard" class="btn">
+
+            ← Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

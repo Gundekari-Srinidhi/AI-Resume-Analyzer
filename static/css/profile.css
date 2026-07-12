@@ -1,0 +1,103 @@
+body{
+
+    margin:0;
+    background:#eef3ff;
+    font-family:Arial,sans-serif;
+
+}
+
+.container{
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+
+}
+
+.profile-card{
+
+    width:700px;
+    background:white;
+    padding:40px;
+    border-radius:18px;
+    text-align:center;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+
+}
+
+.avatar{
+
+    width:110px;
+    height:110px;
+
+    margin:auto;
+
+    border-radius:50%;
+
+    background:#4b7bec;
+
+    color:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:55px;
+
+}
+
+.email{
+
+    color:gray;
+    margin-bottom:40px;
+
+}
+
+.stats{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:20px;
+
+    margin-bottom:40px;
+
+}
+
+.box{
+
+    background:#eef3ff;
+
+    padding:25px;
+
+    border-radius:12px;
+
+}
+
+.box h2{
+
+    color:#4b7bec;
+
+    margin:0;
+
+    font-size:35px;
+
+}
+
+.btn{
+
+    background:#4b7bec;
+
+    color:white;
+
+    text-decoration:none;
+
+    padding:12px 22px;
+
+    border-radius:8px;
+
+}

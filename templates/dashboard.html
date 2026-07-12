@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="navbar">
+
+        <div class="logo">
+            <h2>📄 AI Resume Analyzer</h2>
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/dashboard">🏠 Dashboard</a>
+
+            <a href="/index">📄 Analyze Resume</a>
+
+            <a href="/history">📜 History</a>
+
+            <a href="/profile">👤 Profile</a>
+
+            <a href="/logout" class="logout">🚪 Logout</a>
+
+        </div>
+
+    </div>
+
+    <div class="welcome">
+
+        <h1>Welcome back, {{ user }} 👋</h1>
+
+        <p>Manage all your resume analyses and track your progress.</p>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            
+            <h2>{{ total }}</h2>
+            <p>Total Analyses</p>
+        </div>
+
+        <div class="card">
+            <h2>{{ best_score }}%</h2>
+            <p>Best Resume Score</p>
+        </div>
+
+        <div class="card">
+            <h2>{{ best_ats }}%</h2>
+            <p>Best ATS Score</p>
+        </div>
+
+        <div class="card">
+            <h2>{{ avg_score }}%</h2>
+            <p>Average Score</p>
+        </div>
+
+    </div>
+
+    <div class="history">
+
+        <h2>Recent Analyses</h2>
+
+        <table>
+
+            <tr>
+                <th>Resume</th>
+                <th>Job Description</th>
+                <th>Resume Score</th>
+                <th>ATS Score</th>
+                <th>Date</th>
+            </tr>
+
+            {% for item in recent %}
+
+            <tr>
+
+                <td>{{ item.resume_name }}</td>
+                 <td>
+                    {{ item.job_description[:60] }}
+                </td>
+                <td>{{ item.score }}</td>
+                <td>{{ item.ats_score }}</td>
+                <td>{{ item.created_at }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

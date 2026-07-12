@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analysis History</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/result.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📂 Resume Analysis History</h1>
+    <div class="search-box">
+
+        <form action="/history" method="GET">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search by Resume or Job Description..."
+                value="{{ search }}"
+            >
+
+            <button type="submit">
+                🔍 Search
+            </button>
+
+        </form>
+
+    </div>
+
+    {% if analyses %}
+
+    <table>
+
+        <tr>
+            <th>Resume</th>
+            <th>Job Description</th>
+            <th>Resume Score</th>
+            <th>ATS Score</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+        {% for item in analyses %}
+
+        <tr>
+
+            <td>{{ item.resume_name }}</td>
+            <td>
+                {{ item.job_description[:60] }}...
+            </td>
+
+            <td>{{ item.score }}</td>
+
+            <td>{{ item.ats_score }}</td>
+
+            <td>{{ item.created_at.strftime("%d-%m-%Y") }}</td>
+
+            <td>
+
+                <div class="action-buttons">
+
+                    <a href="/analysis/{{ item.id }}" class="btn">
+                        View
+                    </a>
+
+                    <a href="/delete_analysis/{{ item.id }}"
+                    class="delete-icon"
+                    onclick="return confirm('Delete this analysis?')">
+
+                        🗑️
+
+                    </a>
+
+                </div>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+    <h3>No Resume Analyses Yet.</h3>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/dashboard" class="btn">
+
+        ⬅ Back to Home
+
+    </a>
+
+</div>
+
+</body>
+
+</html>

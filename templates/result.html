@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Analyzer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/result.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📄 AI Resume Analyzer Dashboard</h1>
+
+    <!-- Score Cards -->
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="circle">
+                <span>{{ analysis.score }}%</span>
+            </div>
+
+            <h2>Resume Score</h2>
+
+        </div>
+
+        <div class="card">
+
+            <div class="circle">
+                <span>{{ analysis.ats_score }}%</span>
+            </div>
+
+            <h2>ATS Score</h2>
+
+        </div>
+
+    </div>
+    <div class="quality-box">
+
+        {% if analysis.score >= 80 %}
+
+        <h2 class="excellent">🟢 Resume Quality : Excellent</h2>
+
+        {% elif analysis.score >= 60 %}
+
+        <h2 class="average">🟡 Resume Quality : Good</h2>
+
+        {% else %}
+
+        <h2 class="poor">🔴 Resume Quality : Needs Improvement</h2>
+
+        {% endif %}
+
+    </div>
+    <div class="section">
+
+        <h2>💼 Hiring Recommendation</h2>
+
+        <div class="analysis-card info">
+
+            <h3>{{ analysis.hiring_recommendation.fit }}</h3>
+
+            <p><strong>Suitable For:</strong>
+            {{ analysis.hiring_recommendation.suitable_for }}
+            </p>
+
+            <p><strong>Recommendation:</strong>
+            {{ analysis.hiring_recommendation.recommendation }}
+            </p>
+
+            <p>{{ analysis.hiring_recommendation.explanation }}</p>
+
+        </div>
+
+    </div>
+    <div class="section">
+
+        <h2>📊 Interview Chances</h2>
+
+        <div class="analysis-card success">
+
+            <p>
+                <strong>Shortlisting Probability:</strong>
+                {{ analysis.interview_chances.shortlisting_probability }}
+            </p>
+
+            <p>
+                <strong>Interview Readiness:</strong>
+                {{ analysis.interview_chances.interview_readiness }}
+            </p>
+
+        </div>
+
+    </div>
+
+        <!-- Skills Found -->
+
+    <div class="section">
+
+        <h2>💻 Skills Found</h2>
+
+        {% if analysis.matching_skills %}
+
+        <div class="badge-container">
+
+            {% for skill in analysis.matching_skills %}
+
+                <span class="badge">{{ skill }}</span>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+            <p>No skills found.</p>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Missing Skills -->
+
+    <div class="section">
+
+        <h2>❌ Missing Skills</h2>
+
+        {% if analysis.missing_skills %}
+
+        <div class="badge-container">
+
+            {% for skill in analysis.missing_skills %}
+
+                <span class="badge red">{{ skill }}</span>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+            <p>No missing skills.</p>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Strengths -->
+
+    <div class="section">
+
+        <h2>✅ Strengths</h2>
+
+        {% if analysis.strengths %}
+
+            {% for item in analysis.strengths %}
+
+            <div class="analysis-card success">
+
+                ✔ {{ item }}
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="analysis-card success">
+
+                No strengths detected.
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Weaknesses -->
+
+    <div class="section">
+
+        <h2>⚠ Weaknesses</h2>
+
+        {% if analysis.weaknesses %}
+
+            {% for item in analysis.weaknesses %}
+
+            <div class="analysis-card warning">
+
+                ⚠ {{ item }}
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="analysis-card success">
+
+                No weaknesses detected.
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Suggestions -->
+
+    <div class="section">
+
+        <h2>💡 Suggestions</h2>
+
+        {% if analysis.minor_improvements %}
+            {% for item in analysis.minor_improvements %}
+
+            <div class="analysis-card info">
+
+                💡 {{ item }}
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="analysis-card success">
+
+                No suggestions available.
+
+            </div>
+
+        {% endif %}
+
+    </div>
+    <div class="section">
+
+        <h2>📝 Professional Summary</h2>
+
+        <div class="analysis-card success">
+
+            {{ analysis.professional_summary }}
+
+        </div>
+
+    </div>
+    <div class="section">
+
+        <h2>🚀 Project Resume Improvements</h2>
+
+        {% if analysis.resume_description_improvements %}
+
+            {% for project in analysis.resume_description_improvements %}
+
+            <div class="analysis-card info">
+
+                <h3>{{ project.project_name }}</h3>
+
+                <br>
+
+                <p><strong>Current Strength</strong></p>
+
+                <p>{{ project.current_strength }}</p>
+
+                <p><strong>Suggested Resume Description</strong></p>
+
+                <p>{{ project.suggested_resume_description }}</p>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="analysis-card warning">
+
+                No project improvements available.
+
+            </div>
+
+        {% endif %}
+
+    </div>
+    <div class="section">
+
+        <h2>📚 Learning Roadmap</h2>
+
+        {% if analysis.learning_roadmap %}
+
+            {% for item in analysis.learning_roadmap %}
+
+            <div class="analysis-card info">
+
+                <h3>{{ item.skill }}</h3>
+
+                <p><strong>Priority:</strong> {{ item.priority }}</p>
+
+                <p><strong>Reason:</strong> {{ item.reason }}</p>
+
+                <p><strong>Estimated Time:</strong> {{ item.estimated_time }}</p>
+
+                <p><strong>Benefit:</strong> {{ item.benefit }}</p>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="analysis-card warning">
+
+                No roadmap available.
+
+            </div>
+
+        {% endif %}
+
+    </div>
+    <div class="section">
+
+        <h2>🧑‍💼 Final Recruiter Verdict</h2>
+
+        <div class="analysis-card info">
+
+        {{ analysis.final_verdict }}
+
+        </div>
+
+    </div>
+    <!-- Resume Preview -->
+
+    <div class="section">
+
+        <h2>📄 Resume Preview</h2>
+
+        <div class="preview">
+
+            <textarea readonly class="resume-preview">{{ resume_text }}</textarea>
+
+        </div>
+
+    </div>
+
+    <!-- Buttons -->
+
+    <div class="buttons">
+
+        <a href="/dashboard" class="btn">
+            ⬅ Back to Dashboard
+        </a>
+
+        <a href="/" class="btn">
+            📄 Analyze Another Resume
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
